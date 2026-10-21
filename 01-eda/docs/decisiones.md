@@ -1,0 +1,14 @@
+# Decisiones de 01-eda
+
+Cada decisión pasa por dos miradas: Data Scientist Sr. (validez estadística) y Data Analyst Sr. (calidad del dato y uso). Si discrepan, decide el usuario.
+
+| Id | Decisión | Data Scientist Sr. | Data Analyst Sr. | Alternativa descartada | Costo si resulta errónea |
+|---|---|---|---|---|---|
+| D6 | Las columnas se alinean por el texto de los encabezados, validado con una firma por archivo (etiquetas sin marcadores de nota). Los códigos de cuenta se usan como verificación cruzada solo donde existen (formato nuevo) | Evita mezclar definiciones sin darse cuenta | Es trazable y auditable | Alinear por posición: las columnas se desplazan entre formatos (los nombres están en la columna 0 hasta 2021 y en la 1 desde 2022) | Más trabajo al armar el lector |
+| D7 | La fila "Sistema Bancario" no es un banco. Se excluye del panel y de los alias, y se guarda aparte como serie de referencia | Es un cociente ponderado: el promedio simple de la mora comercial de 15 bancos (2,83) es el doble del valor del sistema (1,42) | Evita contarla como un banco más | Tratarla como una institución | Sesgo si se promedia con los bancos |
+| D8 | Un banco que absorbe a otro conserva su alias y se marca el hito con `post_fusion`. Esos meses sirven para análisis de sensibilidad y para validar hallazgos | Prefería tratar al absorbente como entidad nueva | Prefería continuidad con marca | Entidad nueva desde la fusión | Salto de composición no corregido, mitigado con la sensibilidad |
+| D9 | El formato de los archivos cambia en enero de 2022 (antiguo hasta diciembre de 2021). El lector clasifica cada archivo por su firma y falla con aviso si aparece una desconocida | Evita contaminar la serie con definiciones distintas | Se audita y se prueba con tests | Asumir un formato único | Un cambio de firma no detectado contamina la serie |
+| D10 | `---` significa cartera inexistente y se convierte en NaN. `0` se conserva como cero. La disponibilidad de una cartera puede variar por período para un mismo banco, así que el vacío se maneja por período y no por banco | Cero y dato inexistente significan cosas distintas en un panel | Un banco sin cartera no debe parecer el más sano | Tratar `---` como 0 | Promedios sesgados a la baja |
+| D11 | Las descargas se hacen a mano desde `cmfchile.cl`, y un script local las ordena y registra (período, hash). No se automatiza la descarga | Reproducible por registro, sin riesgo de infringir reglas | Prudente mientras la regla del sitio no esté verificada | Descarga con script | Más horas de trabajo manual |
+
+Nota sobre D11: la regla del sitio sobre acceso automatizado no pudo verificarse (el archivo `robots.txt` no pudo leerse). La elección es por precaución.
