@@ -1,6 +1,6 @@
 import pytest
 
-from hojas import guardar, hoja_antigua, hoja_nueva
+from hojas import celdas_antigua, guardar, hoja_antigua, hoja_nueva
 from src.organizar import firma, formato, periodo_interno
 
 def test_periodo_interno_formato_antiguo(tmp_path):
@@ -35,3 +35,14 @@ def test_formato_desconocido_falla(tmp_path):
     ruta = guardar({(5, 0): "Otra cosa"}, 9, tmp_path / "x.xlsx")
     with pytest.raises(ValueError):
         formato(ruta)
+
+
+def test_formato_tolera_filas_desplazadas_y_datos(tmp_path):
+    celdas = {(fila - 2, col): t for (fila, col), t in celdas_antigua().items()}
+    celdas[(10, 0)] = "Banco Ficticio"
+    celdas[(10, 1)] = 0.2937
+    celdas[(11, 0)] = "Sistema Bancario"
+    celdas[(11, 1)] = 0.31
+    ruta = guardar(celdas, 9, tmp_path / "d.xlsx")
+    assert periodo_interno(ruta) == "2015-10"
+    assert formato(ruta) == "antiguo"

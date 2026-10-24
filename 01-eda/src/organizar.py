@@ -80,9 +80,26 @@ def periodo_interno(ruta):
     raise ValueError(f"No se encontró el título con el mes en {ruta}")
 
 
+def _zona_encabezado(crudo):
+    inicio = None
+    for i, fila in enumerate(crudo.itertuples(index=False)):
+        if inicio is None:
+            textos = [_texto(v) for v in fila if isinstance(v, str)]
+            if any(PATRON_PERIODO.search(t.upper()) for t in textos):
+                inicio = i + 1
+        elif any(pd.api.types.is_number(v) and not pd.isna(v) for v in fila):
+            return crudo.iloc[inicio:i]
+    if inicio is None:
+        raise ValueError("No se encontró el título con el mes")
+    return crudo.iloc[inicio:]
+
+
 def firma(ruta):
+    zona = _zona_encabezado(pd.read_excel(ruta, header=None))
     etiquetas = {
-        MARCADOR_NOTA.sub("", t) for t in _celdas(ruta, 4, 12)
+        MARCADOR_NOTA.sub("", _texto(v))
+        for v in zona.to_numpy().ravel()
+        if not pd.isna(v)
     }
     etiquetas.discard("")
     return tuple(sorted(etiquetas))
@@ -95,7 +112,7 @@ def formato(ruta):
     if etiquetas == NUEVO:
         return "nuevo"
     
-    nuevas = sorted(etiquetas - (ANTIGUO | NUEVO))
+    nuevas = sorted(etiquetas - (ANTIGUO | NUEVO))[:8]
 
     raise ValueError(f"Firma desconocida en {ruta}. Etiquetas nuevas: {nuevas}")
 
@@ -163,4 +180,15 @@ def organizar(entrada, destino):
     columnas = ["periodo", "archivo_original", "formato", "bytes", "sha256", "estado"]
 
     return pd.DataFrame(fichas, columns=columnas)
+
+
+if __name__ == "__main__":
+    import sys
+
+    entrada, destino = sys.argv[1], sys.argv[2]
+    registro = organizar(entrada, destino)
+    ruta_csv = Path(destino) / "_registro.csv"
+    registro.to_csv(ruta_csv, mode="a", header=not ruta_csv.exists(), index=False)
+
+    print(registro[["periodo", "formato", "estado"]].to_string(index=False))
 

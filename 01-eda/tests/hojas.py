@@ -14,8 +14,8 @@ def guardar(celdas, ncols, ruta):
 
     return str(ruta)
 
-def hoja_antigua(ruta, mes="OCTUBRE", anio=2015):
-    celdas = {
+def celdas_antigua(mes="OCTUBRE", anio=2015):
+    return {
         (3, 0): TITULO.format(mes=mes, anio=anio),
         (4, 0): PCT,
         (6, 0): "Instituciones",
@@ -29,10 +29,12 @@ def hoja_antigua(ruta, mes="OCTUBRE", anio=2015):
         (10, 3): "(Empresas)",
         (10, 4): "Total",
         (10, 5): "Consumo",
-        (10, 6): "Vivienda"
+        (10, 6): "Vivienda",
     }
 
-    return guardar(celdas, 9, ruta)
+
+def hoja_antigua(ruta, mes="OCTUBRE", anio=2015):
+    return guardar(celdas_antigua(mes, anio), 9, ruta)
 
 
 def hoja_nueva(ruta, mes="AGOSTO", anio=2026, marca="(*)"):
