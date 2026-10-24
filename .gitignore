@@ -230,3 +230,6 @@ venv/
 # Documentos de trabajo (no publicar)
 docs/superpowers/
 docs/guia_estudio.md
+
+# Exploración desechable de 01-eda
+01-eda/scratch/

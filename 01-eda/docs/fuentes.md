@@ -37,6 +37,7 @@ Verificación hecha el 2026-10-17. Criterio: solo dominios oficiales (`cmfchile.
 - Códigos de serie del IMACEC y de la tasa de desocupación en la Base de Datos Estadísticos (la página `MOV_SC_CN1` los menciona pero no se pudo leer: dio demasiadas redirecciones). Fuente alternativa para desempleo: INE (`ine.gob.cl`), por consultar.
 - La CMF menciona la plataforma BEST ("Base Estadística en Series Temporales") en el dominio `www.best-cmf.cl`, con series de provisiones por riesgo de crédito por banco, cartera y grupo de clasificación (enero 2011 a mayo 2021 según un comunicado de 2021). Ese dominio no es `cmfchile.cl`: no se usará hasta confirmar que `cmfchile.cl` enlaza a él.
 - Una serie histórica de mora desde 2008 (por comuna e institución, de la antigua SBIF) aparece en un documento de la CMF, pero la lista indexada llegaba solo a marzo de 2020. No se usa.
+- Reglas de acceso automatizado de cmfchile.cl: no verificadas (robots.txt no accesible). Se descarga a mano.
 
 ## Consecuencia para el alcance
 
