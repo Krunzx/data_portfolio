@@ -1,4 +1,7 @@
 import re
+import hashlib
+import shutil
+from pathlib import Path
 
 import pandas as pd
 
@@ -50,6 +53,8 @@ NUEVO = frozenset(
     }
 )
 
+EXTENSIONES = {".xls", ".xlsx"}
+
 def _texto(valor):
     return " ".join(str(valor).split())
 
@@ -93,3 +98,69 @@ def formato(ruta):
     nuevas = sorted(etiquetas - (ANTIGUO | NUEVO))
 
     raise ValueError(f"Firma desconocida en {ruta}. Etiquetas nuevas: {nuevas}")
+
+
+def _sha256(ruta):
+    return hashlib.sha256(Path(ruta).read_bytes()).hexdigest()
+
+
+def organizar(entrada, destino):
+    entrada, destino = Path(entrada), Path(destino)
+    candidatos = sorted(
+        p for p in entrada.iterdir()
+        if p.is_file() and p.suffix.lower()
+        in EXTENSIONES
+    )
+
+    # Fase 1: leer y validar todo, sin mover nada.
+    fichas = [
+        {
+            "ruta": ruta,
+            "archivo_original": ruta.name,
+            "periodo": periodo_interno(str(ruta)),
+            "formato": formato(str(ruta)),
+            "bytes": ruta.stat().st_size,
+            "sha256": _sha256(ruta)
+        }
+        for ruta in candidatos
+    ]
+    sha_por_periodo = {
+        p.stem.removeprefix("mora_"): _sha256(p)
+        for p in destino.glob("mora_*")
+        if p.suffix.lower() in EXTENSIONES
+    }
+    for ficha in fichas:
+        previo = sha_por_periodo.get(ficha["periodo"])
+        if previo is None:
+            sha_por_periodo[ficha["periodo"]] = ficha["sha256"]
+            ficha["estado"] = "movido"
+        elif previo == ficha["sha256"]:
+            ficha["estado"] = "copia_identica"
+        else:
+            raise ValueError(
+                f"Dos archivos distintos para {ficha['periodo']}: "
+                f"{ficha['archivo_original']}"
+            )
+
+
+    # Fase 2: mover.
+    destino.mkdir(parents=True, exist_ok=True)
+    for ficha in fichas:
+        ruta = ficha["ruta"]
+        if ficha["estado"] == "movido":
+            objetivo = destino / f"mora_{ficha['periodo']}{ruta.suffix.lower()}"
+        else:
+            carpeta = destino / "_duplicados"
+            carpeta.mkdir(exist_ok=True)
+            objetivo = carpeta / ruta.name
+            n = 1
+            while objetivo.exists():
+                objetivo = carpeta / f"{ruta.stem}_{n}{ruta.suffix}"
+                n += 1
+
+        shutil.move(str(ruta), str(objetivo))
+
+    columnas = ["periodo", "archivo_original", "formato", "bytes", "sha256", "estado"]
+
+    return pd.DataFrame(fichas, columns=columnas)
+
