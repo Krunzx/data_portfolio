@@ -1,6 +1,6 @@
 # Fuentes de datos de 01-eda (morosidad bancaria)
 
-Verificación hecha el 2026-10-17. Criterio: solo dominios oficiales (`cmfchile.cl`, `bcentral.cl`, `ine.gob.cl` y subdominios). Las páginas se leyeron con una herramienta que resume su contenido, así que cada dato debe confirmarse una vez más al abrir el archivo real. Todavía no se descargó ningún archivo.
+Verificación hecha el 2026-10-17. Criterio: solo dominios oficiales (`cmfchile.cl`, `bcentral.cl`, `ine.gob.cl` y subdominios). Las páginas se leyeron con una herramienta que resume su contenido, así que cada dato debe confirmarse una vez más al abrir el archivo real. Las descargas de mora (132 archivos) y de las series macro se hicieron a mano; ver cada sección.
 
 ## Confirmado
 
@@ -29,20 +29,30 @@ Verificación hecha el 2026-10-17. Criterio: solo dominios oficiales (`cmfchile.
 
 ### 4. Tasa de política monetaria (Banco Central)
 
-- Base de Datos Estadísticos, página de la serie: https://si3.bcentral.cl/Bdemovil/BDE/Series/MOV_SC_TI1 (código de página `MOV_SC_TI1`; cuadro `TPM_C1` en el portal Siete).
-- Falta confirmar el código de serie para descarga.
+- Base de Datos Estadísticos: https://si3.bcentral.cl/siete/ES/Siete/Cuadro/CAP_ESTADIST_MACRO/MN_EST_MACRO_IV/PEM_TPMyTASAS?idSerie=F022.TPM.TIN.D001.NO.Z.M
+- Código de serie `F022.TPM.TIN.D001.NO.Z.M` (promedio mensual), tomado de la URL y de resultados de búsqueda; el archivo descargado no incluye código.
+- Descargado el 2026-11-07 a `data/raw/macro/`: enero 2015 a octubre 2026, porcentaje, columnas Periodo y "1. Tasa de política monetaria (TPM) (porcentaje)".
+
+### 5. Tasa de desocupación (INE, publicada por el Banco Central)
+
+- Base de Datos Estadísticos: https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_TDNRM2?idSerie=F049.DES.TAS.INE9.10.M
+- Código de serie `F049.DES.TAS.INE9.10.M`, de la URL y de resultados de búsqueda; el archivo no incluye código.
+- Descargado el 2026-11-07: enero 2015 a octubre 2026, porcentaje mensual, serie original. El archivo no indica metodología (la página menciona `ENE_20` vigente y `ENE_18` discontinuada hasta 2018) ni si el valor es un trimestre móvil. Ver D14. A verificar: si la serie cruza un cambio de metodología.
+
+### 6. IMACEC (Banco Central)
+
+- Base de Datos Estadísticos: https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_CCNN/MN_CCNN76/CCNN2018_IMACEC_01_A
+- Descargado el 2026-11-07: enero 1997 a septiembre 2026, índice, serie original y serie empalmada. El archivo no trae código. A verificar: cuál es la base de referencia y cómo se empalma, antes de calcular variaciones a 12 meses.
 
 ## No verificado
-
-- Códigos de serie del IMACEC y de la tasa de desocupación en la Base de Datos Estadísticos (la página `MOV_SC_CN1` los menciona pero no se pudo leer: dio demasiadas redirecciones). Fuente alternativa para desempleo: INE (`ine.gob.cl`), por consultar.
 - La CMF menciona la plataforma BEST ("Base Estadística en Series Temporales") en el dominio `www.best-cmf.cl`, con series de provisiones por riesgo de crédito por banco, cartera y grupo de clasificación (enero 2011 a mayo 2021 según un comunicado de 2021). Ese dominio no es `cmfchile.cl`: no se usará hasta confirmar que `cmfchile.cl` enlaza a él.
 - Una serie histórica de mora desde 2008 (por comuna e institución, de la antigua SBIF) aparece en un documento de la CMF, pero la lista indexada llegaba solo a marzo de 2020. No se usa.
 - Reglas de acceso automatizado de cmfchile.cl: no verificadas (robots.txt no accesible). Se descarga a mano.
 
 ## Consecuencia para el alcance
 
-La comparación entre bancos solo es posible desde octubre de 2015 y con tres cortes (comercial, personas, adeudado por bancos), no con tres carteras separadas. La serie del sistema por cartera (consumo, vivienda, comercial) sí permite las tres, pero hay que ver desde cuándo. El cambio de régimen de 2020-2021 queda dentro de la ventana de 2015 a 2026 (unas 130 observaciones mensuales), más corta que los 200 meses imaginados en el diseño.
+La comparación entre bancos solo es posible desde octubre de 2015. Los archivos mensuales traen las carteras comercial, consumo y vivienda por separado (el formato cambia en enero de 2022, ver D9). El cambio de régimen de 2020-2021 queda dentro de la ventana de 2015 a 2026 (unas 130 observaciones mensuales), más corta que los 200 meses imaginados en el diseño.
 
 ## Descargas pendientes
 
-Sin descargar todavía. Requieren autorización explícita del usuario (archivo, fuente y tamaño), ver el mensaje del 2026-10-17.
+Pendientes: mora por cartera y región (fuente 2) y colocaciones por institución (fuente 3), solo si se necesitan como peso; antes se probará reconstruir el stock dividiendo monto moroso entre índice.
