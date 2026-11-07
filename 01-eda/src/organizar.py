@@ -27,7 +27,6 @@ COMUNES = {
     "(Cifras en porcentajes de su respectiva cartera)",
     "Comerciales",
     "Consumo",
-    "Instituciones",
     "Personas",
     "Total",
     "Vivienda"
@@ -102,6 +101,7 @@ def firma(ruta):
         if not pd.isna(v)
     }
     etiquetas.discard("")
+    etiquetas.discard("Instituciones")
     return tuple(sorted(etiquetas))
 
 
@@ -112,9 +112,13 @@ def formato(ruta):
     if etiquetas == NUEVO:
         return "nuevo"
     
-    nuevas = sorted(etiquetas - (ANTIGUO | NUEVO))[:8]
-
-    raise ValueError(f"Firma desconocida en {ruta}. Etiquetas nuevas: {nuevas}")
+    cercano = min((ANTIGUO, NUEVO), key=lambda f: len(etiquetas ^ f))
+    
+    raise ValueError(
+        f"Firma desconocida en {ruta}. "
+        f"Etiquetas nuevas: {sorted(etiquetas - cercano)[:8]}. "
+        f"Etiquetas faltantes: {sorted(cercano - etiquetas)[:8]}"
+    )
 
 
 def _sha256(ruta):

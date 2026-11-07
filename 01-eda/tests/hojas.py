@@ -37,7 +37,12 @@ def hoja_antigua(ruta, mes="OCTUBRE", anio=2015):
     return guardar(celdas_antigua(mes, anio), 9, ruta)
 
 
-def hoja_nueva(ruta, mes="AGOSTO", anio=2026, marca="(*)"):
+def hoja_nueva(ruta, 
+    mes="AGOSTO", 
+    anio=2026, 
+    marca="(*)",
+    con_instituciones=True    
+):
     celdas = {
         (3, 1): TITULO.format(mes=mes, anio=anio),
         (4, 1): PCT,
@@ -56,4 +61,6 @@ def hoja_nueva(ruta, mes="AGOSTO", anio=2026, marca="(*)"):
         (10, 6): "Consumo",
         (10, 7): "Vivienda",
     }
+    if not con_instituciones:
+        del celdas[(7, 1)]
     return guardar(celdas, 12, ruta)

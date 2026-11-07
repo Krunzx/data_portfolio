@@ -1,6 +1,6 @@
 import pytest
 
-from hojas import celdas_antigua, guardar, hoja_antigua, hoja_nueva
+from hojas import TITULO, celdas_antigua, guardar, hoja_antigua, hoja_nueva
 from src.organizar import firma, formato, periodo_interno
 
 def test_periodo_interno_formato_antiguo(tmp_path):
@@ -32,8 +32,12 @@ def test_formato_antiguo_y_nuevo(tmp_path):
 
 
 def test_formato_desconocido_falla(tmp_path):
-    ruta = guardar({(5, 0): "Otra cosa"}, 9, tmp_path / "x.xlsx")
-    with pytest.raises(ValueError):
+    celdas = {
+        (3, 0): TITULO.format(mes="OCTUBRE", anio=2015),
+        (5, 0): "Otra cosa",
+    }
+    ruta = guardar(celdas, 9, tmp_path / "x.xlsx")
+    with pytest.raises(ValueError, match="Etiquetas faltantes"):
         formato(ruta)
 
 
@@ -46,3 +50,8 @@ def test_formato_tolera_filas_desplazadas_y_datos(tmp_path):
     ruta = guardar(celdas, 9, tmp_path / "d.xlsx")
     assert periodo_interno(ruta) == "2015-10"
     assert formato(ruta) == "antiguo"
+
+
+def test_formato_tolera_encabezado_instituciones_vacio(tmp_path):
+    ruta = hoja_nueva(tmp_path / "n.xlsx", con_instituciones=False)
+    assert formato(ruta) == "nuevo"
