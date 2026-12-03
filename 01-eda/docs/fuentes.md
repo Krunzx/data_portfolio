@@ -30,19 +30,19 @@ Verificación hecha el 2026-10-17. Criterio: solo dominios oficiales (`cmfchile.
 ### 4. Tasa de política monetaria (Banco Central)
 
 - Base de Datos Estadísticos: https://si3.bcentral.cl/siete/ES/Siete/Cuadro/CAP_ESTADIST_MACRO/MN_EST_MACRO_IV/PEM_TPMyTASAS?idSerie=F022.TPM.TIN.D001.NO.Z.M
-- Código de serie `F022.TPM.TIN.D001.NO.Z.M` (promedio mensual), tomado de la URL y de resultados de búsqueda; el archivo descargado no incluye código.
+- La hoja `Series` del archivo trae el código `F022.TPM.TIN.D001.NO.Z.D` (serie diaria; la URL usa `...Z.M`). Según la hoja `Metadatos`, el valor mensual es el promedio simple de la TPM vigente en el mes. Esa hoja indica además última observación 09-11-2026, posterior a su fecha de actualización (06-11-2026); sin explicación, no afecta porque el corte será anterior.
 - Descargado el 2026-11-07 a `data/raw/macro/`: enero 2015 a octubre 2026, porcentaje, columnas Periodo y "1. Tasa de política monetaria (TPM) (porcentaje)".
 
 ### 5. Tasa de desocupación (INE, publicada por el Banco Central)
 
 - Base de Datos Estadísticos: https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_TDNRM2?idSerie=F049.DES.TAS.INE9.10.M
-- Código de serie `F049.DES.TAS.INE9.10.M`, de la URL y de resultados de búsqueda; el archivo no incluye código.
-- Descargado el 2026-11-07: enero 2015 a octubre 2026, porcentaje mensual, serie original. El archivo no indica metodología (la página menciona `ENE_20` vigente y `ENE_18` discontinuada hasta 2018) ni si el valor es un trimestre móvil. Ver D14. A verificar: si la serie cruza un cambio de metodología.
+- Código de serie `F049.DES.TAS.INE9.10.M`, confirmado en la hoja `Series` del archivo.
+- Descargado el 2026-11-07: hoja `Canasta`, enero 2015 a septiembre 2026 (141 meses), porcentaje, "No Ajustada", serie original. El archivo no indica metodología (la página menciona `ENE_20` vigente y `ENE_18` discontinuada hasta 2018) ni si el valor es un trimestre móvil. Ver D14. El valor de agosto 2026 (9,64) coincide con el 9,6 % que según un resultado de búsqueda el INE publicó para junio-agosto, lo que apoya la hipótesis sin probarla. A verificar: si la serie cruza un cambio de metodología.
 
 ### 6. IMACEC (Banco Central)
 
 - Base de Datos Estadísticos: https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_CCNN/MN_CCNN76/CCNN2018_IMACEC_01_A
-- Descargado el 2026-11-07: enero 1997 a septiembre 2026, índice, serie original y serie empalmada. El archivo no trae código. A verificar: cuál es la base de referencia y cómo se empalma, antes de calcular variaciones a 12 meses.
+- Descargado el 2026-11-07: hoja `Export`, formato `.xls`, enero 1997 a septiembre 2026 (357 meses). Según el título del archivo es la serie empalmada, "Var. mismo período año anterior" (el título agrega "Índice 2018=100"). Los valores son variaciones porcentuales anuales, no niveles de índice. No trae código de serie. A verificar: cómo se empalma y si parte de la serie original o de la desestacionalizada. Ver D15.
 
 ## No verificado
 - La CMF menciona la plataforma BEST ("Base Estadística en Series Temporales") en el dominio `www.best-cmf.cl`, con series de provisiones por riesgo de crédito por banco, cartera y grupo de clasificación (enero 2011 a mayo 2021 según un comunicado de 2021). Ese dominio no es `cmfchile.cl`: no se usará hasta confirmar que `cmfchile.cl` enlaza a él.
